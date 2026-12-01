@@ -1370,7 +1370,7 @@ function allapotBetolt(){ return {
   progress: load('bq-progress',{}), heartLosses: load('bq-heart-losses',[]), streak: load('bq-streak',0),
   lastStudy: load('bq-laststudy',null), chests: load('bq-chests',{}), cards: load('bq-gift-log',[]),
   daily: load('bq-daily',{}), firstStudy: load('bq-first-study',null), stars: load('bq-stars',{}), weekChests: load('bq-week-chests',{}),
-  heroStars: load('bq-hero-stars',{}), oliviaStars: load('bq-olivia-stars',{}), tests: load('bq-tests',{}), testDay: load('bq-test-day',{}), avatar: load('bq-avatar','olivia'), boost: load('bq-boost',null), advent: load('bq-advent',null), diff: load('bq-diff','m'), diffSet: load('bq-diff-set',null), diffLock: load('bq-diff-lock',false), lastCheck: load('bq-last-check',0), recent: load('bq-recent',[]), mapBg: false /* terkep-hatter ideiglenesen kikapcsolva, lasd settingsPage */, theme: load('bq-theme','auto'), szin: load('bq-szin','alap'), ruha: load('bq-ruha',null), wish: load('bq-wish',null), setBonus: load('bq-set-bonus',{}), sound: load('bq-sound',true), igeMutat: load('bq-ige-mutat',true), notif: load('bq-notif',null), felbe: load('bq-felbe',null), haptics: load('bq-haptics',true), shields: load('bq-shields',0), shieldMonth: load('bq-shield-month',null), shielded: load('bq-shielded',{}), cnt: load('bq-cnt',{correct:0,perfect:0,chests:0,hints:0}), reviewed: load('bq-reviewed',{}), mistakes: load('bq-mistakes',[]), reports: load('bq-reports',[]), boost: load('bq-boost',null), weekDay: load('bq-week-day',null), badgeSeen: load('bq-badge-seen',null), placed: load('bq-placed',null), tour: load('bq-tour',{}), szuloOk: load('bq-szulo-ok',false), betu: load('bq-betu',1), szuloKod: load('bq-szulo-kod',null), napi: load('bq-napi',{}), lastAt: load('bq-last-at',null)
+  heroStars: load('bq-hero-stars',{}), oliviaStars: load('bq-olivia-stars',{}), tests: load('bq-tests',{}), testDay: load('bq-test-day',{}), avatar: load('bq-avatar','olivia'), boost: load('bq-boost',null), advent: load('bq-advent',null), ertekel: load('bq-ertekel',null), diff: load('bq-diff','m'), diffSet: load('bq-diff-set',null), diffLock: load('bq-diff-lock',false), lastCheck: load('bq-last-check',0), recent: load('bq-recent',[]), mapBg: false /* terkep-hatter ideiglenesen kikapcsolva, lasd settingsPage */, theme: load('bq-theme','auto'), szin: load('bq-szin','alap'), ruha: load('bq-ruha',null), wish: load('bq-wish',null), setBonus: load('bq-set-bonus',{}), sound: load('bq-sound',true), igeMutat: load('bq-ige-mutat',true), notif: load('bq-notif',null), felbe: load('bq-felbe',null), haptics: load('bq-haptics',true), shields: load('bq-shields',0), shieldMonth: load('bq-shield-month',null), shielded: load('bq-shielded',{}), cnt: load('bq-cnt',{correct:0,perfect:0,chests:0,hints:0}), reviewed: load('bq-reviewed',{}), mistakes: load('bq-mistakes',[]), reports: load('bq-reports',[]), boost: load('bq-boost',null), weekDay: load('bq-week-day',null), badgeSeen: load('bq-badge-seen',null), placed: load('bq-placed',null), tour: load('bq-tour',{}), szuloOk: load('bq-szulo-ok',false), betu: load('bq-betu',1), szuloKod: load('bq-szulo-kod',null), napi: load('bq-napi',{}), lastAt: load('bq-last-at',null)
 }; }
 var S = allapotBetolt();
 // Betumeret: a gorgetheto tartalom (tortenetek, kerdesek) nagyobb lesz, a also menusor marad.
@@ -1405,7 +1405,7 @@ function persist(){ widgetFrissit();
   save('bq-lang',S.lang); save('bq-name',S.name); save('bq-xp',S.xp); save('bq-talents',S.talents);
   save('bq-progress',S.progress); save('bq-heart-losses',S.heartLosses); save('bq-streak',S.streak);
   save('bq-laststudy',S.lastStudy); save('bq-chests',S.chests); save('bq-gift-log',S.cards);
-  save('bq-advent',S.advent); save('bq-boost',S.boost); save('bq-daily',S.daily); save('bq-first-study',S.firstStudy); save('bq-stars',S.stars); save('bq-week-chests',S.weekChests); save('bq-hero-stars',S.heroStars); save('bq-olivia-stars',S.oliviaStars); save('bq-tests',S.tests); save('bq-test-day',S.testDay); save('bq-avatar',S.avatar); save('bq-diff',S.diff); save('bq-diff-set',S.diffSet); save('bq-diff-lock',S.diffLock); save('bq-last-check',S.lastCheck); save('bq-recent',S.recent); save('bq-mapbg',S.mapBg); save('bq-theme',S.theme); save('bq-szin',S.szin); save('bq-ruha',S.ruha); save('bq-wish',S.wish); save('bq-set-bonus',S.setBonus); save('bq-sound',S.sound); save('bq-ige-mutat',S.igeMutat); save('bq-notif',S.notif); save('bq-felbe',S.felbe); save('bq-haptics',S.haptics); save('bq-shields',S.shields); save('bq-shield-month',S.shieldMonth); save('bq-shielded',S.shielded); save('bq-cnt',S.cnt); save('bq-reviewed',S.reviewed); save('bq-mistakes',S.mistakes); save('bq-reports',S.reports); save('bq-boost',S.boost); save('bq-week-day',S.weekDay); save('bq-badge-seen',S.badgeSeen); save('bq-placed',S.placed); save('bq-tour',S.tour); save('bq-szulo-ok',S.szuloOk); save('bq-betu',S.betu); save('bq-szulo-kod',S.szuloKod); save('bq-napi',S.napi); save('bq-last-at',S.lastAt); nyersIr('bq-szulo-kod',S.szuloKod);
+  save('bq-advent',S.advent); save('bq-ertekel',S.ertekel); save('bq-boost',S.boost); save('bq-daily',S.daily); save('bq-first-study',S.firstStudy); save('bq-stars',S.stars); save('bq-week-chests',S.weekChests); save('bq-hero-stars',S.heroStars); save('bq-olivia-stars',S.oliviaStars); save('bq-tests',S.tests); save('bq-test-day',S.testDay); save('bq-avatar',S.avatar); save('bq-diff',S.diff); save('bq-diff-set',S.diffSet); save('bq-diff-lock',S.diffLock); save('bq-last-check',S.lastCheck); save('bq-recent',S.recent); save('bq-mapbg',S.mapBg); save('bq-theme',S.theme); save('bq-szin',S.szin); save('bq-ruha',S.ruha); save('bq-wish',S.wish); save('bq-set-bonus',S.setBonus); save('bq-sound',S.sound); save('bq-ige-mutat',S.igeMutat); save('bq-notif',S.notif); save('bq-felbe',S.felbe); save('bq-haptics',S.haptics); save('bq-shields',S.shields); save('bq-shield-month',S.shieldMonth); save('bq-shielded',S.shielded); save('bq-cnt',S.cnt); save('bq-reviewed',S.reviewed); save('bq-mistakes',S.mistakes); save('bq-reports',S.reports); save('bq-boost',S.boost); save('bq-week-day',S.weekDay); save('bq-badge-seen',S.badgeSeen); save('bq-placed',S.placed); save('bq-tour',S.tour); save('bq-szulo-ok',S.szuloOk); save('bq-betu',S.betu); save('bq-szulo-kod',S.szuloKod); save('bq-napi',S.napi); save('bq-last-at',S.lastAt); nyersIr('bq-szulo-kod',S.szuloKod);
 }
 betuAlkalmaz();
 
@@ -1752,14 +1752,14 @@ var szuloUtana=null, szuloAB=null, szuloCsak=false;
 // felnottnek valo szorzas vedi, hogy ne a gyerek allitsa be maganak.
 function szuloLap(mod,hiba){ var s=T(), h, inp=function(id){ return '<input id="'+id+'" class="field" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">'; };
   if(mod==='kod'){
-    h='<h4>'+esc(s.szuloCim)+'</h4><p class="picknote" style="text-align:left">'+esc(s.szuloKerd)+'</p>'+
+    h='<h4>'+esc(s.szuloCim)+'</h4><p class="picknote" style="text-align:left">'+esc(szuloMiert||s.szuloKerd)+'</p>'+
       '<label class="szulolbl">'+esc(s.szuloKodKer)+inp('szulova')+'</label>'+
       (hiba?'<p class="szulohiba">'+esc(s.szuloKodRossz)+'</p>':'')+
       '<button type="button" class="primary" data-szulocheck="kod">'+esc(s.szuloNyit)+'</button>'+
       '<button type="button" class="secondary" data-szulofelejt>'+esc(s.szuloFelejt)+'</button>';
   } else if(mod==='kerdes'){
     szuloAB=[120+Math.floor(Math.random()*380),13+Math.floor(Math.random()*17)];
-    h='<h4>'+esc(s.szuloElsoCim)+'</h4><p class="picknote" style="text-align:left">'+esc(s.szuloKerd)+' '+esc(s.szuloElso)+'</p>'+
+    h='<h4>'+esc(s.szuloElsoCim)+'</h4><p class="picknote" style="text-align:left">'+esc(szuloMiert||s.szuloKerd)+' '+esc(s.szuloElso)+'</p>'+
       '<label class="szulolbl">'+esc(s.szuloFeladat(szuloAB[0],szuloAB[1]))+'<input id="szulova" class="field" type="number" inputmode="numeric" autocomplete="off"></label>'+
       (hiba?'<p class="szulohiba">'+esc(s.szuloRossz)+'</p>':'')+
       '<button type="button" class="primary" data-szulocheck="kerdes">'+esc(s.szuloNyit)+'</button>';
@@ -1772,7 +1772,8 @@ function szuloLap(mod,hiba){ var s=T(), h, inp=function(id){ return '<input id="
   }
   openSheet(h); }
 // csak=true: a Szuloknek oldalra lepes, ez NEM nyitja ki a Jelenesek konyvet.
-function szuloKapu(utana,csak){ szuloUtana=utana; szuloCsak=!!csak; szuloLap(S.szuloKod?'kod':'kerdes'); }
+var szuloMiert=null; /* a kapu sajat magyarazata (pl. ertekeles); ha nincs, a Jelenesek-szoveg */
+function szuloKapu(utana,csak,miert){ szuloUtana=utana; szuloCsak=!!csak; szuloMiert=miert||null; szuloLap(S.szuloKod?'kod':'kerdes'); }
 function szuloNyitva(){ if(!szuloCsak) S.szuloOk=true; szuloCsak=false; persist(); closeSheet(); var u=szuloUtana; szuloUtana=null; render(); if(u) u(); }
 // Szuloi kapu a hibabejelentes elott (Kids kategoria: adat csak felnott engedelyevel mehet ki; Zsolt, 2026-11-08).
 // Ha van szuloi kod, azt keri; ha nincs, egy felnottnek valo szorzast. Egy sikeres kapu utan 15 percig nem kerdez ujra.
@@ -2409,7 +2410,7 @@ function viaWeek(fn){ if(screen.name!=='result'||screen.r.weekShown) return fals
   S.weekDay=ma; persist();
   screen.r.weekShown=true; weekNext=fn; screen={name:'week',r:screen.r}; render(); return true; }
 function openWeekChest(){ if(!weekChestEarned()) { goHome(); return; } var hny=ladaNyeremeny(true); screen={name:'chest',talents:hny.talents,mult:hny.mult,perc:hny.perc,bonus:weekComplete()?TALENTS_PER_CHEST:0,taps:0,key:weekKey(new Date()),kind:'week'}; render(); }
-function goHome(){ screen={name:'home'}; lesson=null; render(); if(!popBadges()&&!adventUdv()) maybeTour(tab==='home'?'home':tab); }
+function goHome(){ screen={name:'home'}; lesson=null; render(); if(!popBadges()&&!adventUdv()&&!ertekelesKer()) maybeTour(tab==='home'?'home':tab); }
 
 // ---------- rendering ----------
 var view=document.getElementById('view'), foot=document.getElementById('foot'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
@@ -2931,6 +2932,18 @@ function adventUdv(){ if(!adventAktiv()||screen.name!=='home'||sheet.classList.c
   var a=advAll(); if(a.udv&&!ADV_TESZT) return false; a.udv=1; /* tesztcimen (?advent=...) minden betolteskor elojon, hogy meg lehessen nezni */ persist(); var s=AS();
   openSheet('<div class="bsheet on"><div class="bimg">'+(img('dove-advent','advolivia')||mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(s.udvCim)+'</h3><p>'+esc(s.udv)+'</p>'+
     '<button type="button" class="primary" style="margin-top:14px" data-advudv>'+esc(s.udvGomb)+'</button><button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(s.udvKesobb)+'</button></div>','kozepsheet');
+  return true; }
+// Ertekeles-keres (Zsolt kerese, 2026-12-01): csak az appban, legalabb 5 tanult nap utan, egy lecke vegen.
+// A gyerek csak szol egy szulonek; a csillagos ablak (az Apple / Google sajatja, App.js) csak a szuloi kapu utan jon.
+// Legfeljebb 3-szor, 30 naponta; ha a szulo egyszer mar ertekelt, tobbet nem kerdezi. Tesztcim: play.html?ertekel=1
+var ERT_TESZT=/[?&]ertekel=1/.test(location.search);
+function ertekelesKer(){ if(!(vanBurok()||ERT_TESZT)||screen.name!=='home'||sheet.classList.contains('show')) return false;
+  var e=S.ertekel||{n:0,t:0};
+  if(!ERT_TESZT&&(studyDays()<5||e.kesz||e.n>=3||(e.t&&Date.now()-e.t<30*86400000))) return false;
+  S.ertekel={n:(e.n||0)+1,t:Date.now(),kesz:e.kesz}; persist(); var hu=S.lang==='hu';
+  openSheet('<div class="bsheet on"><div class="bimg">'+(mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(hu?'Tetszik a BibleTravel?':'Do you enjoy BibleTravel?')+'</h3><p>'+
+    esc(hu?'Ha szereted, kérj meg egy szülőt, hogy értékelje az appot! Ezzel sokat segítesz, hogy más családok is megtalálják.':'If you like it, ask a parent to rate the app! It really helps other families find it.')+'</p>'+
+    '<button type="button" class="primary" style="margin-top:14px" data-ertekel>'+esc(hu?'Szólok egy szülőnek':'I will ask a parent')+'</button><button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(hu?'Most nem':'Not now')+'</button></div>','kozepsheet');
   return true; }
 function adventAktiv(){ var A=advA(); if(!A) return false; var m=advMa(); return m>=advNapja(A.kezd)&&m<=advNapja(A.veg); }
 // Hanyadik adventi napnal tartunk (1-24); december 24. utan mind a 24 nyithato.
@@ -3562,6 +3575,7 @@ document.getElementById('app').addEventListener('click',function(e){
   if(el.hasAttribute('data-repcopy')){
     var txt=(S.reports||[]).map(function(x){ return '- ['+(T().reportKinds[x.k]||T().storyReportKinds[x.k]||x.k)+'] '+x.q+(x.m?'  — '+x.m:'')+'  ('+x.hely+', '+x.mikor+')'; }).join(String.fromCharCode(10));
     try{ navigator.clipboard.writeText(txt); el.textContent=T().reportsCopied; }catch(x){ prompt(T().reportsCopy,txt); } return; }
+  if(el.hasAttribute('data-ertekel')){ closeSheet(); szuloKapu(function(){ S.ertekel=S.ertekel||{n:1,t:Date.now()}; S.ertekel.kesz=1; persist(); burokUzen({t:'ertekeles'}); },true,S.lang==='hu'?'Az app értékelését egy szülő vagy egy felnőtt végezze el.':'Rating the app is for a parent or another adult.'); return; }
   if(el.hasAttribute('data-advudv')){ closeSheet(); screen={name:'home'}; lesson=null; tab='advent'; render(); maybeTour('advent'); return; }
   if(el.hasAttribute('data-notifigen')){ closeSheet(); burokUzen({t:'ertesites-engedely'}); return; }
   if(el.hasAttribute('data-notifnem')){ S.notif=Object.assign({},NOTIF_ALAP,{on:false}); persist(); closeSheet(); return; }
@@ -3630,7 +3644,7 @@ else { var kjVolt=false; try{ kjVolt=sessionStorage.getItem('bt-kj')==='1'; sess
   if(!kjVolt&&PROFILOK.length>1) screen={name:'kijatszik'}; }
 // Ha ertesitesre koppintva indult az app, oda megyunk, ahova az ertesites szol.
 if(!(window.__btCel&&ertesitesCel(window.__btCel))){ render();
-if(screen.name==='home'&&!popBadges()&&!adventUdv()) maybeTour('home'); }
+if(screen.name==='home'&&!popBadges()&&!adventUdv()&&!(ERT_TESZT&&ertekelesKer())) maybeTour('home'); }
 setTimeout(utemez,1500);
 }
 </script>
