@@ -85,7 +85,7 @@ h1.brand:has(.fkjel){white-space:nowrap;font-size:clamp(21px,6.2vw,28px)}
 .srow .st{display:flex;align-items:center;gap:5px}
 .srow .st svg{width:24px;height:24px;fill:currentColor}
 .srow .st img.sic{width:32px;height:32px;object-fit:contain}
-.bar button img.nic{width:30px;height:30px;object-fit:contain}
+.bar button img.nic{width:42px;height:42px;object-fit:contain}
 .bar button.on img.nic{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--brand) 60%,transparent))}
 .node .dot img.simg{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .node .dot img.nic{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
@@ -680,9 +680,11 @@ img.bic{width:34px;height:34px;object-fit:contain;flex:none}img.bic.big{width:72
 /* bottom bar */
 .bar{display:flex;background:var(--surface);border-top:1px solid var(--border);padding:8px 0 calc(6px + env(safe-area-inset-bottom,0px))}
 .bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--muted)}
-.bar button svg{width:22px;height:22px;fill:currentColor}
+.bar button svg{width:30px;height:30px;fill:currentColor}
+.bar button{position:relative;min-height:50px;justify-content:center}
+.bar button.on::after{content:"";position:absolute;bottom:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--brand)}
 .bar button.on{color:var(--brand)}
-.bar .menu-dot{width:28px;height:28px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.bar .menu-dot{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
 .bar .menu-dot svg{width:15px;height:15px;fill:var(--brand-ink)}
 
 /* sheets */
@@ -1028,7 +1030,7 @@ img.bic{width:34px;height:34px;object-fit:contain;flex:none}img.bic.big{width:72
 .kjszulo{margin-top:auto;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px dashed var(--muted);background:none;color:var(--muted);font-weight:800;font-size:15px}
 .kjszulo svg{width:16px;height:16px;fill:currentColor}
 /* ---------- Adventi naptar ---------- */
-.bar button[data-tab="advent"] img.nic{width:46px;height:46px;margin-top:-18px;filter:drop-shadow(0 4px 8px rgba(30,27,58,.3))}
+.bar button[data-tab="advent"] img.nic{width:56px;height:56px;margin-top:-16px;filter:drop-shadow(0 4px 8px rgba(30,27,58,.3))}
 .advfej{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:2px 0 8px}
 .advfej span{font-size:12px;font-weight:800;letter-spacing:.06em;color:#C2416B}
 .advfej b{font-size:13px;font-weight:800;color:#C2416B;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1367,7 +1369,7 @@ function profilTörlés(id){
 // A jatekos minden adata; jatekosvaltaskor ujratoltjuk (az app nem indul ujra).
 function allapotBetolt(){ return {
   lang: load('bq-lang','en'), /* alapnyelv: angol (elsodleges piac) */ name: load('bq-name',''), xp: load('bq-xp',0), talents: load('bq-talents',0),
-  progress: load('bq-progress',{}), heartLosses: load('bq-heart-losses',[]), streak: load('bq-streak',0),
+  progress: load('bq-progress',{}), heartLosses: load('bq-heart-losses',[]), extraSziv: load('bq-extra-sziv',0), streak: load('bq-streak',0),
   lastStudy: load('bq-laststudy',null), chests: load('bq-chests',{}), cards: load('bq-gift-log',[]),
   daily: load('bq-daily',{}), firstStudy: load('bq-first-study',null), stars: load('bq-stars',{}), weekChests: load('bq-week-chests',{}),
   heroStars: load('bq-hero-stars',{}), oliviaStars: load('bq-olivia-stars',{}), tests: load('bq-tests',{}), testDay: load('bq-test-day',{}), avatar: load('bq-avatar','olivia'), boost: load('bq-boost',null), advent: load('bq-advent',null), ertekel: load('bq-ertekel',null), diff: load('bq-diff','m'), diffSet: load('bq-diff-set',null), diffLock: load('bq-diff-lock',false), lastCheck: load('bq-last-check',0), recent: load('bq-recent',[]), mapBg: false /* terkep-hatter ideiglenesen kikapcsolva, lasd settingsPage */, theme: load('bq-theme','auto'), szin: load('bq-szin','alap'), ruha: load('bq-ruha',null), wish: load('bq-wish',null), setBonus: load('bq-set-bonus',{}), sound: load('bq-sound',true), igeMutat: load('bq-ige-mutat',true), notif: load('bq-notif',null), felbe: load('bq-felbe',null), haptics: load('bq-haptics',true), shields: load('bq-shields',0), shieldMonth: load('bq-shield-month',null), shielded: load('bq-shielded',{}), cnt: load('bq-cnt',{correct:0,perfect:0,chests:0,hints:0}), reviewed: load('bq-reviewed',{}), mistakes: load('bq-mistakes',[]), reports: load('bq-reports',[]), boost: load('bq-boost',null), weekDay: load('bq-week-day',null), badgeSeen: load('bq-badge-seen',null), placed: load('bq-placed',null), tour: load('bq-tour',{}), szuloOk: load('bq-szulo-ok',false), betu: load('bq-betu',1), szuloKod: load('bq-szulo-kod',null), napi: load('bq-napi',{}), lastAt: load('bq-last-at',null)
@@ -1403,7 +1405,7 @@ S.szuloKod=nyers('bq-szulo-kod',S.szuloKod);
 function nevBeall(v){ v=(v||'').trim(); S.name=v; var mp=mostaniProfil(); if(mp){ mp.name=v; nyersIr('bq-profiles',PROFILOK); } persist(); }
 function persist(){ widgetFrissit();
   save('bq-lang',S.lang); save('bq-name',S.name); save('bq-xp',S.xp); save('bq-talents',S.talents);
-  save('bq-progress',S.progress); save('bq-heart-losses',S.heartLosses); save('bq-streak',S.streak);
+  save('bq-progress',S.progress); save('bq-heart-losses',S.heartLosses); save('bq-extra-sziv',S.extraSziv||0); save('bq-streak',S.streak);
   save('bq-laststudy',S.lastStudy); save('bq-chests',S.chests); save('bq-gift-log',S.cards);
   save('bq-advent',S.advent); save('bq-ertekel',S.ertekel); save('bq-boost',S.boost); save('bq-daily',S.daily); save('bq-first-study',S.firstStudy); save('bq-stars',S.stars); save('bq-week-chests',S.weekChests); save('bq-hero-stars',S.heroStars); save('bq-olivia-stars',S.oliviaStars); save('bq-tests',S.tests); save('bq-test-day',S.testDay); save('bq-avatar',S.avatar); save('bq-diff',S.diff); save('bq-diff-set',S.diffSet); save('bq-diff-lock',S.diffLock); save('bq-last-check',S.lastCheck); save('bq-recent',S.recent); save('bq-mapbg',S.mapBg); save('bq-theme',S.theme); save('bq-szin',S.szin); save('bq-ruha',S.ruha); save('bq-wish',S.wish); save('bq-set-bonus',S.setBonus); save('bq-sound',S.sound); save('bq-ige-mutat',S.igeMutat); save('bq-notif',S.notif); save('bq-felbe',S.felbe); save('bq-haptics',S.haptics); save('bq-shields',S.shields); save('bq-shield-month',S.shieldMonth); save('bq-shielded',S.shielded); save('bq-cnt',S.cnt); save('bq-reviewed',S.reviewed); save('bq-mistakes',S.mistakes); save('bq-reports',S.reports); save('bq-boost',S.boost); save('bq-week-day',S.weekDay); save('bq-badge-seen',S.badgeSeen); save('bq-placed',S.placed); save('bq-tour',S.tour); save('bq-szulo-ok',S.szuloOk); save('bq-betu',S.betu); save('bq-szulo-kod',S.szuloKod); save('bq-napi',S.napi); save('bq-last-at',S.lastAt); nyersIr('bq-szulo-kod',S.szuloKod);
 }
@@ -1683,7 +1685,7 @@ function ertesitesLista(){ var s=T(), n=notifBe()?nApi():Object.assign({},NOTIF_
     if(vas&&o<=7){ if(n.lada&&!S.weekChests[weekKey(nap)]) tesz(idopont(nap,10),s.ntLadaCim,s.ntLada);
       if(szuloBarki()) tesz(idopont(nap,18),s.ntSzuloCim,szuloSzoveg(nap),'stats'); } }
   // szivek: amikor mind visszatoltodott
-  if(n.sziv&&hearts()<HEARTS&&S.heartLosses.length){ var tele=Math.max.apply(null,S.heartLosses)+REGEN; tesz(new Date(tele),s.ntSzivCim,s.ntSziv); }
+  if(n.sziv&&S.heartLosses.length){ var tele=Math.max.apply(null,S.heartLosses)+REGEN; tesz(new Date(tele),s.ntSzivCim,s.ntSziv); }
   ki.sort(function(a,b){ return a.ido-b.ido; }); return ki.slice(0,40); }
 // Ertesitesre koppintva az App.js megmondja, hova vigyen: a heti szuloi osszefoglalo a Statisztikat nyitja,
 // ahol a heti tanulas es a naptar latszik, nem az osvenyt (Zsolt kerese, 2026-11-15). Feladat kozben nem szakitjuk meg.
@@ -1711,9 +1713,11 @@ function hang(nev){ var c=hangCtx(); if(!c||!HANGOK[nev]) return; try{ HANGOK[ne
 
 // ---------- hearts ----------
 function pruneHearts(){ var t=Date.now(); var k=S.heartLosses.filter(function(x){return t-x<REGEN;}); if(k.length!==S.heartLosses.length){ S.heartLosses=k; persist(); } }
-function hearts(){ pruneHearts(); return Math.max(0,HEARTS-S.heartLosses.length); }
+// Ajandekszivek (pl. advent): az 5 folott is gyulhetnek; hibanal eloszor ezek fogynak, a visszatoltes viszont csak 5-ig megy.
+function hearts(){ pruneHearts(); return Math.max(0,HEARTS-S.heartLosses.length)+(S.extraSziv||0); }
+function szivTolt(){ return S.heartLosses.length>0; }
 function msToNextHeart(){ if(!S.heartLosses.length) return 0; return Math.max(0,REGEN-(Date.now()-Math.min.apply(null,S.heartLosses))); }
-function loseHeart(){ if(S.heartLosses.length<HEARTS){ S.heartLosses.push(Date.now()); persist(); } }
+function loseHeart(){ if(S.extraSziv>0){ S.extraSziv--; persist(); return; } if(S.heartLosses.length<HEARTS){ S.heartLosses.push(Date.now()); persist(); } }
 
 // ---------- progress: modul -> resz -> allomas ----------
 // Every part has 8 slots: 0 = story, 1-3 = task, 4 = chest, 5-7 = task.
@@ -2053,7 +2057,7 @@ function buyCard(g){ if(!canBuy(g)) return; S.talents-=priceOf(g); S.cards.push(
 function gyujtemenyJutalom(unit){ var gs=C.gifts.filter(function(x){ return x.unit===unit; });
   if(!gs.length||!gs.every(owns)||(S.setBonus||{})[unit]) return 0;
   var n=Math.round(gs.reduce(function(a,x){ return a+x.price; },0)*SET_BONUS_RATE/10)*10; S.setBonus=S.setBonus||{}; S.setBonus[unit]=1; S.talents+=n; return n; }
-function canRefillHearts(){ return hearts()<HEARTS&&S.talents>=HEART_REFILL_PRICE; }
+function canRefillHearts(){ return szivTolt()&&S.talents>=HEART_REFILL_PRICE; }
 function refillHearts(){ if(!canRefillHearts()) return; S.talents-=HEART_REFILL_PRICE; S.heartLosses=[]; persist(); haptic('success'); hang('jo'); render(); }
 // Kivansaglista: egy kiszemelt kincs; a kezdolapon sav mutatja, mennyi talentum hianyzik meg.
 function wishHtml(){ var s=T(); if(!S.wish) return ''; var i=C.gifts.findIndex(function(x){ return x.id===S.wish; }), g=C.gifts[i];
@@ -2495,7 +2499,7 @@ function chipsHtml(){
   return '<div class="srow">'+szorzoChip()+'<button type="button" class="st c-gold" data-tab="stats">'+(img('icon-lamp','sic')||ico('flame'))+'<span class="n">'+displayStreak()+'</span></button>'+heartChip()+'<button type="button" class="st" data-tab="collection">'+(img('talent-big','sic')||img('icon-talent','sic')||'<i class="coin"></i>')+'<span class="n">'+S.talents+'</span></button></div>';
 }
 function heartChip(){ var h=hearts();
-  return '<span class="st c-wrong" id="heartChip">'+(img('icon-heart','sic')||ico('heart'))+'<span class="n">'+h+'</span>'+(h<HEARTS?'<span class="tm">'+mmss(msToNextHeart())+'</span>':'')+'</span>';
+  return '<span class="st c-wrong" id="heartChip">'+(img('icon-heart','sic')||ico('heart'))+'<span class="n">'+h+'</span>'+(szivTolt()?'<span class="tm">'+mmss(msToNextHeart())+'</span>':'')+'</span>';
 }
 // Olivia grows with the number of study days: egg, chick, then a dove that turns golden.
 var STAGE_CLS=['',' young','',' big',' silver',' gold',' gold glow',' gold glow big',' gold glow big',' gold glow big crown'];
@@ -2519,7 +2523,7 @@ function progressHtml(){ var s=T(), total=lesson.grand||lesson.queue.length, don
 // Egy koppintas az X-re, es kilep az osvenyre.
 function xbackBtn(){ return '<button type="button" class="xback" data-home aria-label="'+esc(T().backHome.replace(/^[^A-Za-zÁÉÍÓÖŐÚÜŰa-z]+/,''))+'">'+ico('x')+'</button>'; }
 // Ot kis sziv helyett egy sziv es a szam: egy pillantasbol leolvashato.
-function heartsHtml(n){ var t=(n<HEARTS)?('<span class="tm">'+mmss(msToNextHeart())+'</span>'):'';
+function heartsHtml(n){ var t=szivTolt()?('<span class="tm">'+mmss(msToNextHeart())+'</span>'):'';
   return '<span class="hearts" id="lessonHearts">'+heartIco(n>0)+'<b>'+n+'</b>'+t+'</span>'; }
 function goalHtml(){ var s=T(), ok=studiedToday(), kell=daysToNextStage(), nap=studyDays();
   var kov=kell?s.stageProgress(kell):s.stageMax; kov=kov.charAt(0).toUpperCase()+kov.slice(1);
@@ -2635,15 +2639,15 @@ function shopHtml(){ var s=T(), aj=napiAjanlat(), h='<h3 class="shopsec">'+esc(s
     h+='<div class="gc'+(k===0?' deal':'')+'">'+(k===0?'<span class="dealtag">−'+Math.round(DEAL_OFF*100)+'%</span>':'')+'<button type="button" class="gcinfo" data-giftinfo="'+i+'"><div class="em">'+cardImg(g)+'</div><div class="nm">'+esc(L(g))+'</div></button>'+
       '<button type="button" class="buy" data-buy="'+i+'" '+(canBuy(g)?'':'disabled')+'>'+talentIco()+(k===0?'<s>'+g.price+'</s> ':'')+ar+'</button></div>'; }); h+='</div>'; }
   h+='<h3 class="shopsec">'+esc(s.shopOther)+'</h3>';
-  h+='<div class="shop"><div class="item"><div class="ic sh">'+(img('shop-hearts')||'<svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>')+'</div><div class="tx"><b>'+esc(s.heartsRefill)+'</b><span>'+esc(s.heartsRefillDesc)+'</span><small>'+esc(hearts()<HEARTS?s.heartsNow(hearts(),HEARTS):s.heartsFull)+'</small></div>'+
+  h+='<div class="shop"><div class="item"><div class="ic sh">'+(img('shop-hearts')||'<svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>')+'</div><div class="tx"><b>'+esc(s.heartsRefill)+'</b><span>'+esc(s.heartsRefillDesc)+'</span><small>'+esc(szivTolt()?s.heartsNow(HEARTS-S.heartLosses.length,HEARTS):s.heartsFull)+'</small></div>'+
     '<button type="button" class="buy" data-refill '+(canRefillHearts()?'':'disabled')+'>'+talentIco()+HEART_REFILL_PRICE+'</button></div></div>';
   return h+'<div class="shop"><div class="item pajzsitem"><div class="ic sh">'+(img('shop-shield')||'<svg viewBox="0 0 24 24"><use href="#i-shield"/></svg>')+'</div><div class="tx"><b>'+esc(s.shield)+'</b><span>'+esc(s.shieldDesc)+'</span><small>'+esc(s.shieldOwned(S.shields))+(S.shields>=SHIELD_MAX?' · '+esc(s.shieldMax):'')+'</small></div>'+
     '<button type="button" class="buy" data-buyshield '+(canBuyShield()?'':'disabled')+'>'+talentIco()+SHIELD_PRICE+'</button></div></div>'; }
 function barHtml(){
   var s=T();
-  function b(t,i,l){ return '<button data-tab="'+t+'" class="'+(tab===t?'on':'')+'" type="button">'+(img('nav-'+(t==='home'?'path':t),'nic')||ico(i))+l+'</button>'; }
+  function b(t,i,l){ return '<button data-tab="'+t+'" class="'+(tab===t?'on':'')+'" type="button" aria-label="'+esc(l)+'" title="'+esc(l)+'">'+(img('nav-'+(t==='home'?'path':t),'nic')||ico(i))+'</button>'; }
   return '<div class="bar">'+b('home','house',s.tabHome)+b('collection','chest',s.tabCollection)+(adventAktiv()?b('advent','star',AS().tab):'')+b('stats','chart',s.tabStats)+
-    '<button data-tab="menu" type="button">'+(img('nav-menu','nic')||'<span class="menu-dot">'+ico('dots')+'</span>')+s.menu+'</button></div>';
+    '<button data-tab="menu" type="button" aria-label="'+esc(s.menu)+'" title="'+esc(s.menu)+'">'+(img('nav-menu','nic')||'<span class="menu-dot">'+ico('dots')+'</span>')+'</button></div>';
 }
 function renderHome(){
   var s=T(), html='';
@@ -2976,8 +2980,8 @@ function AS(){ var hu=S.lang==='hu', A=advA(), ev=A?A.ev:'';
 function advKepHtml(friss){ var A=advA(), ny=advAll().ny, h='<div class="advkep" style="--advkep:url(img/'+A.kep+'.png)">';
   for(var c=0;c<24;c++){ var nap=ADV_SOR.indexOf(c)+1; h+='<i class="'+(ny[nap]?'meg':'')+(nap===friss?' friss':'')+'" style="background-position:'+(c%6*20)+'% '+(Math.floor(c/6)*100/3)+'%"></i>'; }
   return h+'</div>'; }
-function advExtraSzoveg(x){ var a=AS(); if(x.sziv&&proAktiv()) return a.tal(10); return x.sziv?a.sziv:x.pajzs?a.pajzs:a.tal(x.t||0); }
-function advExtraKep(x){ if(x.sziv&&proAktiv()) return 'talent-big'; return x.sziv?'shop-hearts':x.pajzs?'shop-shield':'talent-big'; }
+function advExtraSzoveg(x,tk){ var a=AS(); if(x.sziv&&(proAktiv()||tk===2)) return a.tal(10); return x.sziv?a.sziv:x.pajzs?a.pajzs:a.tal(x.t||0); }
+function advExtraKep(x,tk){ if(x.sziv&&(proAktiv()||tk===2)) return 'talent-big'; return x.sziv?'shop-hearts':x.pajzs?'shop-shield':'talent-big'; }
 function adventHtml(){ var a=AS(), A=advA(), ma=advHanyadik(), all=advAll(), h='';
   if(advValasztott==null||advValasztott>ma) advValasztott=ma;
   var n=advValasztott, nap=A.napok[n-1], nyitva=!!all.ny[n];
@@ -2990,7 +2994,7 @@ function adventHtml(){ var a=AS(), A=advA(), ma=advHanyadik(), all=advAll(), h='
     h+='<div class="advnyer'+(advFriss===n?' be':'')+'"><div class="advdarab"><span class="kocka" style="background-image:url(img/'+A.kep+'.png);background-position:'+advPoz(n)+'"></span><b>'+esc(a.darab(n))+'</b></div>'+
       '<div class="advjobb"><div class="kirdb">'+(img('advent-darab','advikon')||'')+'<span>'+esc(a.kirakos(advDb()))+'</span></div><div class="tal"><span class="sz">'+(img(talKep,'advikon')||'')+'<span>'+esc(talNagy)+'</span></span><small>'+esc(talKis)+'</small></div></div></div>'+
       '<div class="advige"><p>'+esc(S.lang==='hu'?nap.v.t:nap.ve.t)+'</p><small>'+esc((S.lang==='hu'?nap.v.r:nap.ve.r)+' · '+a.igeje)+'</small></div>'+
-      (tk?'<div class="advtk">'+esc(a.tortKesz(advExtraSzoveg(nap.x)))+'</div>':'<button type="button" class="primary" data-advtort>'+esc(a.tort)+' <small>'+esc(a.plusz)+'</small></button>'); }
+      (tk?'<div class="advtk">'+esc(a.tortKesz(advExtraSzoveg(nap.x,all.tk[n])))+'</div>':'<button type="button" class="primary" data-advtort>'+esc(a.tort)+' <small>'+esc(a.plusz)+'</small></button>'); }
   h+='</div><div class="advnapok">';
   for(var d=1;d<=24;d++){ var cl=all.ny[d]?'kesz':d===ma?'mai':d<ma?'nyithato':'zar', b='';
     if(cl==='kesz') b='<span class="pipa">'+ico('check')+'</span>'+(all.tk[d]?'<span class="cs">'+ico('star')+'</span>':'');
@@ -3003,8 +3007,9 @@ function advJutalom(n){ var r=advA().napok[n-1].r, ej=addDays(startOfDay(new Dat
   if(r.m) szorzoIndit(r.m,Math.max(1,Math.round((ej-Date.now())/60000))); }
 function advExtra(n){ var x=advA().napok[n-1].x;
   if(x.t) S.talents+=x.t;
-  else if(x.sziv){ if(proAktiv()) S.talents+=10; else if(S.heartLosses.length) S.heartLosses.shift(); else S.talents+=10; }
-  else if(x.pajzs) S.shields=Math.min(SHIELD_MAX,S.shields+1); }
+  else if(x.sziv){ if(proAktiv()) S.talents+=10; else S.extraSziv=(S.extraSziv||0)+1; }
+  else if(x.pajzs) S.shields=Math.min(SHIELD_MAX,S.shields+1);
+  return 1; }
 function advTortenet(n){ var a=AS(), nap=advA().napok[n-1], hu=S.lang==='hu'; advAllas={n:n,k:0,jo:0};
   openSheet('<div class="advlap"><span class="advszem">'+esc(a.napTort(n))+'</span><h2>'+esc(hu?nap.c:nap.ce)+'</h2><p class="advszoveg">'+esc(hu?nap.t:nap.te)+'</p>'+
     '<div class="advige"><p>'+esc(hu?nap.v.t:nap.ve.t)+'</p><small>'+esc(hu?nap.v.r:nap.ve.r)+'</small></div><button type="button" class="primary" data-advkerd>'+esc(a.johet)+'</button></div>'); }
@@ -3014,9 +3019,10 @@ function advKerdes(){ var a=AS(), nap=advA().napok[advAllas.n-1], q=nap.q[advAll
   shuffle([0,1,2]).forEach(function(i){ o+='<button type="button" class="opt" data-advval="'+i+'">'+esc((hu?q.o:q.oe)[i])+'</button>'; });
   openSheet('<div class="advlap"><span class="advszem">'+esc(a.kerdes(advAllas.k+1))+'</span><div class="advhalad">'+h+'</div><p class="advkerdes">'+esc(hu?q.q:q.qe)+'</p><div class="advopc">'+o+'</div><div id="advTov"></div></div>'); }
 function advVege(){ var a=AS(), n=advAllas.n, x=advA().napok[n-1].x, all=advAll();
-  if(!all.tk[n]){ all.tk[n]=1; advExtra(n); persist(); haptic('success'); }
+  if(!all.tk[n]){ all.tk[n]=advExtra(n); persist(); haptic('success'); }
+  var tk=all.tk[n];
   openSheet('<div class="advlap advbonusz"><span class="advszem">'+esc(a.extra)+'</span>'+(img('dove-advent','advolivia')||'')+
-    '<div class="kor">'+(img(advExtraKep(x),'advikon')||'')+'<span>'+esc(advExtraSzoveg(x))+'</span></div><h2>'+esc(advAllas.jo===3?a.hibatlan:a.vegig)+'</h2><p>'+esc(a.jo(advAllas.jo))+'</p>'+
+    '<div class="kor">'+(img(advExtraKep(x,tk),'advikon')||'')+'<span>'+esc(advExtraSzoveg(x,tk))+'</span></div>'+'<h2>'+esc(advAllas.jo===3?a.hibatlan:a.vegig)+'</h2><p>'+esc(a.jo(advAllas.jo))+'</p>'+
     '<button type="button" class="primary" data-advvissza>'+esc(a.visszaAdv)+'</button></div>'); }
 // A gyujtemeny alja: az adventi kep kulonleges kartyakent; kesz kepnel koppintasra nagyban is megnezheto.
 // Az adventi ertesites egy adott napra: [cim, szoveg], vagy null. Dec. 1-24: ha a napi doboz meg zarva.
@@ -3627,7 +3633,7 @@ setInterval(function(){
   // A feladatlap fejlecében is fusson a visszaszamlalo.
   var lh=document.getElementById('lessonHearts');
   if(lh&&lesson){ var tm=lh.querySelector('.tm');
-    if(lesson.hearts<HEARTS){ if(tm) tm.textContent=mmss(msToNextHeart());
+    if(szivTolt()){ if(tm) tm.textContent=mmss(msToNextHeart());
       else lh.insertAdjacentHTML('beforeend','<span class="tm">'+mmss(msToNextHeart())+'</span>'); }
     else if(tm) tm.remove(); }
   var w=document.getElementById('waitBox'); if(w){ if(hearts()>0) render(); else w.innerHTML=heartIco(true)+' '+esc(T().waitForHeart(mmss(msToNextHeart()))); }
