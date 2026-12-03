@@ -1695,10 +1695,13 @@ function ertesitesCel(cel){ window.__btCel=null; burokUzen({t:'cel-ok'});
 window.__ertesitesNyit=ertesitesCel;
 function utemez(){ if(!vanBurok()) return; burokUzen({t:'ertesitesek',lista:(notifBe()||szuloBarki())?ertesitesLista():[]}); }
 // Az engedely kerdese: elobb Olivia kerdez, csak "igen" utan jon a telefon sajat ablaka.
-function ertesitesKerdes(){ var s=T(); if(!vanBurok()||S.notif) return;
+// Legfeljebb haromszor kerdez: az elso sikeres resz utan, "Most nem" eseten 3 nap mulva, aztan meg egy het mulva. Utana soha.
+// Ha a Beallitasokban kapcsoltak ki (kezi), vagy a telefon ablakaban mondtak nemet, nem kerdez ujra.
+function ertesitesKerdezhet(){ var n=S.notif; if(!n) return true; if(n.on||n.kezi||!n.nemAt) return false; var db=n.nemDb||1; if(db>=3) return false; return Date.now()-n.nemAt>=(db===1?3:7)*86400000; }
+function ertesitesKerdes(){ var s=T(); if(!vanBurok()||!ertesitesKerdezhet()) return;
   openSheet('<div class="bsheet on"><div class="bimg">'+(mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(s.ntKerdCim)+'</h3><p>'+esc(s.ntKerd)+'</p>'+
     '<button type="button" class="primary" style="margin-top:16px" data-notifigen>'+esc(s.ntIgen)+'</button><button type="button" class="secondary" style="margin-top:8px" data-notifnem>'+esc(s.ntNem)+'</button></div>'); }
-window.__ertesites=function(engedve){ S.notif=Object.assign({},NOTIF_ALAP,S.notif||{},{on:!!engedve}); persist(); utemez(); if(tab==='settings') render(); };
+window.__ertesites=function(engedve){ S.notif=Object.assign({},NOTIF_ALAP,S.notif||{},{on:!!engedve,kezi:true}); persist(); utemez(); if(tab==='settings') render(); };
 // 15 perces szabaly: ha egy feladat 15 percig all (nem valaszol, vagy kilep az appbol), nem szamit elvegzettnek.
 var FELBE_PERC=15;
 function feladatAll(){ if(!lesson||screen.name!=='lesson') return; if(!lesson.utolso){ lesson.utolso=Date.now(); return; }
@@ -2443,7 +2446,7 @@ function render(){
   else if(screen.name==='lesson'){ renderLesson(); }
   else if(screen.name==='result'){ if(!screen.hangolt){ screen.hangolt=1; var jo=screen.r&&screen.r.success;
     if(jo&&S.felbe&&lesson&&S.felbe.mi===lesson.ui&&S.felbe.pi===lesson.pi){ S.felbe=null; persist(); }
-    setTimeout(utemez,500); if(jo&&!S.notif&&vanBurok()) setTimeout(ertesitesKerdes,1800); hang(jo?'kesz':'bukas'); haptic(jo?'kesz':'error');
+    setTimeout(utemez,500); if(jo&&vanBurok()&&ertesitesKerdezhet()) setTimeout(ertesitesKerdes,1800); hang(jo?'kesz':'bukas'); haptic(jo?'kesz':'error');
     if(szeriaUj){ szeriaUj=false; setTimeout(function(){ haptic('szeria'); hang('szeria'); },700); } } renderResult(); }
   else if(screen.name==='chest'){ renderChest(); }
   else if(screen.name==='week'){ renderWeek(); }
@@ -3587,8 +3590,8 @@ document.getElementById('app').addEventListener('click',function(e){
   if(el.hasAttribute('data-ertekel')){ closeSheet(); szuloKapu(function(){ S.ertekel=S.ertekel||{n:1,t:Date.now()}; S.ertekel.kesz=1; persist(); burokUzen({t:'ertekeles'}); },true,S.lang==='hu'?'Az app értékelését egy szülő vagy egy felnőtt végezze el.':'Rating the app is for a parent or another adult.'); return; }
   if(el.hasAttribute('data-advudv')){ closeSheet(); screen={name:'home'}; lesson=null; tab='advent'; render(); maybeTour('advent'); return; }
   if(el.hasAttribute('data-notifigen')){ closeSheet(); burokUzen({t:'ertesites-engedely'}); return; }
-  if(el.hasAttribute('data-notifnem')){ S.notif=Object.assign({},NOTIF_ALAP,{on:false}); persist(); closeSheet(); return; }
-  if(d.notifon!=null){ if(d.notifon==='1'){ if(vanBurok()) burokUzen({t:'ertesites-engedely'}); else window.__ertesites(true); } else { S.notif=Object.assign({},nApi(),{on:false}); persist(); utemez(); render(); } return; }
+  if(el.hasAttribute('data-notifnem')){ S.notif=Object.assign({},NOTIF_ALAP,{on:false,nemDb:((S.notif&&S.notif.nemDb)||0)+1,nemAt:Date.now()}); persist(); closeSheet(); return; }
+  if(d.notifon!=null){ if(d.notifon==='1'){ if(vanBurok()) burokUzen({t:'ertesites-engedely'}); else window.__ertesites(true); } else { S.notif=Object.assign({},nApi(),{on:false,kezi:true}); persist(); utemez(); render(); } return; }
   if(d.notifido){ S.notif=Object.assign({},nApi(),{ido:+d.notifido}); persist(); utemez(); render(); return; }
   if(d.notiftip){ var nn=nApi(); nn[d.notiftip]=!nn[d.notiftip]; S.notif=nn; persist(); utemez(); render(); return; }
   if(el.hasAttribute('data-notifproba')){ var s9=T(); if(!vanBurok()){ el.textContent=s9.ntProbaWeb; return; } burokUzen({t:'ertesites-proba',cim:s9.ntProbaCim,szoveg:s9.ntProba}); el.textContent=s9.ntProbaKesz; return; }
