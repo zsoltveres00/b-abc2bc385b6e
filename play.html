@@ -1432,7 +1432,7 @@ var STR = {
     modulSoon:'Ez a szakasz hamarosan elkészül. Addig is gyakorolhatsz a korábbi részeken!',
     loadingMore:'Betöltés…',
     partsPick:'Válassz részt',pickNote:'Koppints egy már megnyílt részre, és odaviszlek az ösvényen.',
-    boostLeft:function(n){return n<60?n+' perc':Math.floor(n/60)+' ó '+(n%60)+' p'},boostWon:function(n){return ' szorzó a következő '+n+' percben!'},
+    boostLeft:function(n){return n<60?n+' perc':Math.floor(n/60)+' ó '+(n%60)+' p'},boostAllDay:'egész nap',boostWon:function(n){return ' szorzó a következő '+n+' percben!'},
     kindName:function(k){return ({mc:'Kérdések',tf:'Igaz vagy hamis',who:'Ki vagyok én?',fill:'Hiányzó szó',pic:'Képfelismerés',lesson:'Mit tanít?',order:'Sorrend',match:'Párosítás',timeline:'Idővonal',map:'Térkép'})[k]||'Feladat'},backHome:'‹ Vissza az ösvényhez',
     stationTag:function(n,t){return n+'/'+t+'. állomás'},next:'Következő',jumpHere:'Ugrás oda, ahol tartasz',modListaCim:'Modulok',modListaDb:function(a,b){return a+'/'+b+' rész';},yes:'Igaz',no:'Hamis',seeResult:'Eredmény',endLesson:'Lecke vége',
     successTitle:'Állomás teljesítve!',failTitle:'Elfogytak az életeid',failBody:'Semmi baj, a megszerzett pontjaid megmaradnak.',
@@ -1470,7 +1470,7 @@ var STR = {
     modulSoon:'This section is coming soon. Until then you can keep practising the earlier parts!',
     loadingMore:'Loading…',
     partsPick:'Choose a part',pickNote:'Tap a part you have already opened and I will take you there on the path.',
-    boostLeft:function(n){return n<60?n+' min':Math.floor(n/60)+' h '+(n%60)+' m'},boostWon:function(n){return ' multiplier for the next '+n+' minutes!'},
+    boostLeft:function(n){return n<60?n+' min':Math.floor(n/60)+' h '+(n%60)+' m'},boostAllDay:'all day',boostWon:function(n){return ' multiplier for the next '+n+' minutes!'},
     kindName:function(k){return ({mc:'Questions',tf:'True or false',who:'Who am I?',fill:'Missing word',pic:'Picture quiz',lesson:'What does it teach?',order:'Order',match:'Matching',timeline:'Timeline',map:'Map'})[k]||'Task'},backHome:'‹ Back to the path',
     stationTag:function(n,t){return 'Station '+n+'/'+t},next:'Next',jumpHere:'Jump to where you are',modListaCim:'Modules',modListaDb:function(a,b){return a+'/'+b+' parts';},yes:'True',no:'False',seeResult:'See result',endLesson:'End lesson',
     successTitle:'Station complete!',failTitle:'Out of hearts',failBody:'No worries, the points you earned are kept.',
@@ -2018,7 +2018,9 @@ function szorzoIndit(mult,perc,csakIg){ if(!mult||!perc) return; var ms=perc*600
 function szorzoMost(){ szorzoRendez(); return (S.boost&&S.boost.until>Date.now())?S.boost.m:1; }
 // Az allapotsorban latszik, ha eppen szorzo van ervenyben, es mennyi ideig.
 function szorzoChip(){ var m=szorzoMost(); if(m<=1) return '';
-  return '<span class="st boost">'+(img(m===1.5?'boost-15':'boost-2','bic')||'<b>'+(m===1.5?'1,5':m)+'×</b>')+'<i>'+T().boostLeft(szorzoPerc())+'</i></span>'; }
+  return '<span class="st boost">'+(img(m===1.5?'boost-15':'boost-2','bic')||'<b>'+(m===1.5?'1,5':m)+'×</b>')+'<i>'+(szorzoEgeszNap()?T().boostAllDay:T().boostLeft(szorzoPerc()))+'</i></span>'; }
+// Az adventi szorzo ejfelig szol: ilyenkor 'egesz nap' latszik a hosszu percszam helyett (Zsolt kerese, 2026-12-03).
+function szorzoEgeszNap(){ return !!(S.boost&&S.boost.until>=addDays(startOfDay(new Date()),1).getTime()-60000); }
 function szorzoPerc(){ szorzoRendez(); if(!S.boost||S.boost.until<=Date.now()) return 0; return Math.max(1,Math.ceil((S.boost.until-Date.now())/60000)); }
 function tapChest(){ if(screen.name!=='chest'||screen.taps>=3) return; screen.taps++; haptic(screen.taps>=3?'lada':'kopp'); hang(screen.taps>=3?'lada':'kopp');
   if(screen.taps>=3){ S.talents+=screen.talents; S.cnt.chests=(S.cnt.chests||0)+1;
