@@ -2420,7 +2420,7 @@ function viaWeek(fn){ if(screen.name!=='result'||screen.r.weekShown) return fals
   S.weekDay=ma; persist();
   screen.r.weekShown=true; weekNext=fn; screen={name:'week',r:screen.r}; render(); return true; }
 function openWeekChest(){ if(!weekChestEarned()) { goHome(); return; } var hny=ladaNyeremeny(true); screen={name:'chest',talents:hny.talents,mult:hny.mult,perc:hny.perc,bonus:weekComplete()?TALENTS_PER_CHEST:0,taps:0,key:weekKey(new Date()),kind:'week'}; render(); }
-function goHome(){ screen={name:'home'}; lesson=null; render(); if(!popBadges()&&!adventUdv()&&!ertekelesKer()) maybeTour(tab==='home'?'home':tab); }
+function goHome(){ screen={name:'home'}; lesson=null; render(); if(!popBadges()&&!frissitesKer()&&!adventUdv()&&!ertekelesKer()) maybeTour(tab==='home'?'home':tab); }
 
 // ---------- rendering ----------
 var view=document.getElementById('view'), foot=document.getElementById('foot'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
@@ -2955,6 +2955,17 @@ function ertekelesKer(){ if(!(vanBurok()||ERT_TESZT)||screen.name!=='home'||shee
     esc(hu?'Ha szereted, kérj meg egy szülőt, hogy értékelje az appot! Ezzel sokat segítesz, hogy más családok is megtalálják.':'If you like it, ask a parent to rate the app! It really helps other families find it.')+'</p>'+
     '<button type="button" class="primary" style="margin-top:14px" data-ertekel>'+esc(hu?'Szólok egy szülőnek':'I will ask a parent')+'</button><button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(hu?'Most nem':'Not now')+'</button></div>','kozepsheet');
   return true; }
+// Frissites-keres (Zsolt kerese, 2026-12-07): az app (App.js) szol, ha az App Store-ban ujabb valtozat van.
+// Kero ablak: "Kesobb" gombbal tovabb lehet jatszani; indulasonkent egyszer jon elo. A Frissites gomb a szuloi kapu
+// utan nyitja az App Store-t (Kids kategoria: az appbol kifele vivo link csak felnottnek). Tesztcim: play.html?frissites=9.9.9
+var FRISS_TESZT=/[?&]frissites=([\d.]+)/.exec(location.search), frissVerzio=FRISS_TESZT?FRISS_TESZT[1]:(window.__btFrissites||null), frissMutatva=false;
+function frissitesKer(){ if(!frissVerzio||frissMutatva||screen.name!=='home'||sheet.classList.contains('show')) return false;
+  frissMutatva=true; var hu=S.lang==='hu';
+  openSheet('<div class="bsheet on"><div class="bimg">'+(mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(hu?'Új frissítés érkezett!':'A new update is here!')+'</h3><p>'+
+    esc(hu?'Elkészült a BibleTravel új változata. Kérj meg egy szülőt, hogy frissítse az appot, és máris játszhatsz az újdonságokkal!':'A new version of BibleTravel is ready. Ask a parent to update the app, and you can play with the new things right away!')+'</p>'+
+    '<button type="button" class="primary" style="margin-top:14px" data-frissit>'+esc(hu?'Frissítés':'Update')+'</button><button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(hu?'Később':'Later')+'</button></div>','kozepsheet');
+  return true; }
+window.__frissitesVan=function(v){ frissVerzio=v; var n=0; (function proba(){ if(frissitesKer()||frissMutatva||++n>80) return; setTimeout(proba,1500); })(); };
 function adventAktiv(){ var A=advA(); if(!A) return false; var m=advMa(); return m>=advNapja(A.kezd)&&m<=advNapja(A.veg); }
 // Hanyadik adventi napnal tartunk (1-24); december 24. utan mind a 24 nyithato.
 function advHanyadik(){ var A=advA(); return Math.max(1,Math.min(24,Math.round((advMa()-advNapja(A.kezd))/86400000)+1)); }
@@ -3590,6 +3601,7 @@ document.getElementById('app').addEventListener('click',function(e){
     var txt=(S.reports||[]).map(function(x){ return '- ['+(T().reportKinds[x.k]||T().storyReportKinds[x.k]||x.k)+'] '+x.q+(x.m?'  — '+x.m:'')+'  ('+x.hely+', '+x.mikor+')'; }).join(String.fromCharCode(10));
     try{ navigator.clipboard.writeText(txt); el.textContent=T().reportsCopied; }catch(x){ prompt(T().reportsCopy,txt); } return; }
   if(el.hasAttribute('data-ertekel')){ closeSheet(); szuloKapu(function(){ S.ertekel=S.ertekel||{n:1,t:Date.now()}; S.ertekel.kesz=1; persist(); burokUzen({t:'ertekeles'}); },true,S.lang==='hu'?'Az app értékelését egy szülő vagy egy felnőtt végezze el.':'Rating the app is for a parent or another adult.'); return; }
+  if(el.hasAttribute('data-frissit')){ closeSheet(); szuloKapu(function(){ burokUzen({t:'frissites'}); },true,S.lang==='hu'?'Az app frissítését egy szülő vagy egy felnőtt végezze el.':'Updating the app is for a parent or another adult.'); return; }
   if(el.hasAttribute('data-advudv')){ closeSheet(); screen={name:'home'}; lesson=null; tab='advent'; render(); maybeTour('advent'); return; }
   if(el.hasAttribute('data-notifigen')){ closeSheet(); burokUzen({t:'ertesites-engedely'}); return; }
   if(el.hasAttribute('data-notifnem')){ S.notif=Object.assign({},NOTIF_ALAP,{on:false,nemDb:((S.notif&&S.notif.nemDb)||0)+1,nemAt:Date.now()}); persist(); closeSheet(); return; }
@@ -3658,7 +3670,7 @@ else { var kjVolt=false; try{ kjVolt=sessionStorage.getItem('bt-kj')==='1'; sess
   if(!kjVolt&&PROFILOK.length>1) screen={name:'kijatszik'}; }
 // Ha ertesitesre koppintva indult az app, oda megyunk, ahova az ertesites szol.
 if(!(window.__btCel&&ertesitesCel(window.__btCel))){ render();
-if(screen.name==='home'&&!popBadges()&&!adventUdv()&&!(ERT_TESZT&&ertekelesKer())) maybeTour('home'); }
+if(screen.name==='home'&&!popBadges()&&!frissitesKer()&&!adventUdv()&&!(ERT_TESZT&&ertekelesKer())) maybeTour('home'); }
 setTimeout(utemez,1500);
 }
 </script>
