@@ -3025,7 +3025,7 @@ function advJutalom(n){ var r=advA().napok[n-1].r, ej=addDays(startOfDay(new Dat
 function advExtra(n){ var x=advA().napok[n-1].x;
   if(x.t) S.talents+=x.t;
   else if(x.sziv){ if(proAktiv()) S.talents+=10; else S.extraSziv=(S.extraSziv||0)+1; }
-  else if(x.pajzs) S.shields=Math.min(SHIELD_MAX,S.shields+1);
+  else if(x.pajzs) S.shields=(S.shields||0)+1; // ajandekpajzs: az 5 folott is gyulhet (mint a sziv), csak a vasarlas all meg 5-nel
   return 1; }
 function advTortenet(n){ var a=AS(), nap=advA().napok[n-1], hu=S.lang==='hu'; advAllas={n:n,k:0,jo:0};
   openSheet('<div class="advlap"><span class="advszem">'+esc(a.napTort(n))+'</span><h2>'+esc(hu?nap.c:nap.ce)+'</h2><p class="advszoveg">'+esc(hu?nap.t:nap.te)+'</p>'+
@@ -3088,7 +3088,7 @@ function collectionHtml(){
 function statsHtml(){
   var s=T(), h='<h1 class="brand mid">'+esc(s.tabStats)+'</h1>'+whoHtml()+'<div class="tiles">';
   function tile(i,c,t,v,d){ return '<div class="tile"><div class="t '+c+'">'+ico(i)+esc(t)+'</div><div class="v">'+esc(v)+'</div>'+(d?'<div class="d">'+esc(d)+'</div>':'')+'</div>'; }
-  h+=tile('book','c-brand',s.statLevel,levelName(),S.xp+' XP')+tile('flame','c-gold',s.statStreak,s.days(displayStreak()),'')+tile('cal','c-ice',s.statWeek,s.lessons(lessonsThisWeek()),'')+tile('shield','c-brand',s.statShields,S.shields+'/'+SHIELD_MAX,s.shieldsUsed(shieldsUsed()));
+  h+=tile('book','c-brand',s.statLevel,levelName(),S.xp+' XP')+tile('flame','c-gold',s.statStreak,s.days(displayStreak()),'')+tile('cal','c-ice',s.statWeek,s.lessons(lessonsThisWeek()),'')+tile('shield','c-brand',s.statShields,(S.shields>SHIELD_MAX?S.shields:S.shields+'/'+SHIELD_MAX),s.shieldsUsed(shieldsUsed()));
   h+='</div>'+calendarHtml()+badgesHtml();
   return h;
 }
