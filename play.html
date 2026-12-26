@@ -999,6 +999,11 @@ img.bic{width:34px;height:34px;object-fit:contain;flex:none}img.bic.big{width:72
 .mrow .mtx b{font-size:calc(15px*var(--bt))}
 .mrow .mtx span{font-size:calc(11px*var(--bt))}
 .story,.verse,.opt,.mitem,.mrow .mtx{overflow-wrap:anywhere}
+/* Egy szo sose torjon kette egy-ket betuvel a kovetkezo sorba: a szepTordel() inkabb kisebb betut ad az egesz csoportnak. */
+.mitem{text-wrap:balance}
+.opt,.bubble{text-wrap:pretty}
+.szepmer .mitem,.szepmer .opt,.szepmer .chip{width:min-content!important;max-width:none!important;overflow-wrap:normal!important;hyphens:manual!important;justify-self:start}
+.szepkot{hyphens:auto;-webkit-hyphens:auto}
 
 /* Olivia buborekai nagyobb betuvel (Zsolt: alig olvashato), es a Betumeret beallitassal is nonek. */
 .hintrow .bubble,.rmascot .bubble,.rtop .bubble,.trow .bubble,.twirl .bubble{font-size:calc(15px*var(--bt));line-height:1.35;padding:9px 12px}
@@ -2436,7 +2441,27 @@ var SZINVILAG={alap:['#5B3FD1','#9B4DE0'],tenger:['#1E6FB8','#18A5C4'],ret:['#2E
 function applyTheme(){ var t=S.theme||'auto'; if(t==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
   savJelzes();
   var z=PRO_FUNKCIOK?(S.szin||'alap'):'alap'; if(z==='alap'||!SZINVILAG[z]) document.documentElement.removeAttribute('data-szin'); else document.documentElement.setAttribute('data-szin',z); }
-function render(){
+// Szep tordeles: ha egy szo nem fer ki egy sorba a dobozaban, az egesz csoport (parositas, valaszok) betuje kisebb lesz.
+// 12 px alatt mar nem kicsinyitunk: a nagyon hosszu szot kotojellel, szotagolva valasztja el a telefon.
+var SZEP_MIN=12;
+function szepTordel(gyoker){
+  var root=gyoker||document;
+  if(S&&S.lang) document.documentElement.lang=S.lang;
+  Array.prototype.forEach.call(root.querySelectorAll('.mgrid,.opts,.chips,.advopc'),function(g){
+    var el=Array.prototype.slice.call(g.querySelectorAll('.mitem,.opt:not(.pimg),.chip')); if(!el.length) return;
+    el.forEach(function(e){ e.style.fontSize=''; e.classList.remove('szepkot'); });
+    var alap=parseFloat(getComputedStyle(el[0]).fontSize);
+    var teli=g.classList.contains('chips')?g.clientWidth:0, hely=el.map(function(e){ return teli||e.offsetWidth; });
+    if(!hely[0]) return;
+    var mer=function(){ g.classList.add('szepmer'); var w=el.map(function(e){ return e.offsetWidth; }); g.classList.remove('szepmer'); return w; };
+    var mehet=function(w){ return w.every(function(x,i){ return x<hely[i]; }); };
+    var m=alap, w=mer();
+    while(!mehet(w)&&m>SZEP_MIN){ m=Math.max(SZEP_MIN,m-.5); el.forEach(function(e){ e.style.fontSize=m+'px'; }); w=mer(); }
+    w.forEach(function(x,i){ if(x>=hely[i]) el[i].classList.add('szepkot'); });
+  });
+}
+function render(){ renderLap(); szepTordel(); }
+function renderLap(){
   closeSheet(); applyShields(); betuAlkalmaz();
   if(screen.name!=='home'){ var jx=document.querySelector('.jump'); if(jx) jx.remove(); var mgx=document.querySelector('.modgomb'); if(mgx) mgx.remove();
     // A kovetkezo modul sava csak az osvenyen kell, a tortenet- es feladatlapokon nem.
@@ -3266,7 +3291,7 @@ function renderChest(){
 }
 
 // ---------- sheets ----------
-function openSheet(html,cls){ var fh=foot.offsetHeight||0; sheet.style.bottom=fh+'px'; scrim.style.bottom=fh+'px'; sheet.innerHTML='<div class="grab"></div><button type="button" class="xclose" data-closesheet aria-label="'+esc(T().close)+'">'+ico('x')+'</button>'+html; sheet.className='sheet'+(cls?' '+cls:''); sheet.classList.add('show'); scrim.classList.add('show'); }
+function openSheet(html,cls){ var fh=foot.offsetHeight||0; sheet.style.bottom=fh+'px'; scrim.style.bottom=fh+'px'; sheet.innerHTML='<div class="grab"></div><button type="button" class="xclose" data-closesheet aria-label="'+esc(T().close)+'">'+ico('x')+'</button>'+html; sheet.className='sheet'+(cls?' '+cls:''); sheet.classList.add('show'); scrim.classList.add('show'); szepTordel(sheet); }
 function closeSheet(){ sheet.classList.remove('show'); scrim.classList.remove('show'); sheet.style.bottom=''; scrim.style.bottom=''; closePop(); }
 // A small card that opens right out of the station you tapped.
 function closePop(){ var o=document.getElementById('popcard'); if(o) o.remove(); }
@@ -3646,9 +3671,10 @@ document.getElementById('app').addEventListener('click',function(e){
 scrim.addEventListener('click',closeSheet);
 sheet.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.id==='nameField'){ nevBeall(e.target.value); if(sheet.classList.contains('show')) closeSheet(); render(); } });
 addEventListener('resize',layoutPath);
+addEventListener('resize',function(){ szepTordel(); });
 addEventListener('resize',function(){ if(tour) drawTourStep(); });
 view.addEventListener('scroll',function(){ if(screen.name==='home'&&tab==='home'){ syncStickyPart(); syncNextBar(); jumpIrany(); } },{passive:true});
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layoutPath);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ layoutPath(); szepTordel(); });
 
 // heart countdown tick
 setInterval(function(){
