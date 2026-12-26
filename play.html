@@ -2420,7 +2420,7 @@ function viaWeek(fn){ if(screen.name!=='result'||screen.r.weekShown) return fals
   S.weekDay=ma; persist();
   screen.r.weekShown=true; weekNext=fn; screen={name:'week',r:screen.r}; render(); return true; }
 function openWeekChest(){ if(!weekChestEarned()) { goHome(); return; } var hny=ladaNyeremeny(true); screen={name:'chest',talents:hny.talents,mult:hny.mult,perc:hny.perc,bonus:weekComplete()?TALENTS_PER_CHEST:0,taps:0,key:weekKey(new Date()),kind:'week'}; render(); }
-function goHome(){ screen={name:'home'}; lesson=null; render(); if(!popBadges()&&!frissitesKer()&&!adventUdv()&&!ertekelesKer()) maybeTour(tab==='home'?'home':tab); }
+function goHome(){ screen={name:'home'}; lesson=null; render(); if(!popBadges()&&!frissitesKer()&&!adventUdv()&&!advGratula()&&!ertekelesKer()) maybeTour(tab==='home'?'home':tab); }
 
 // ---------- rendering ----------
 var view=document.getElementById('view'), foot=document.getElementById('foot'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
@@ -2943,6 +2943,11 @@ function adventUdv(){ if(!adventAktiv()||screen.name!=='home'||sheet.classList.c
   openSheet('<div class="bsheet on"><div class="bimg">'+(img('dove-advent','advolivia')||mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(s.udvCim)+'</h3><p>'+esc(s.udv)+'</p>'+
     '<button type="button" class="primary" style="margin-top:14px" data-advudv>'+esc(s.udvGomb)+'</button><button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(s.udvKesobb)+'</button></div>','kozepsheet');
   return true; }
+// Ha mind a 24 adventi ajandek megvan: egyszer felugrik a gratulacio, es egy gombbal beallithato az adventi profilkep (Zsolt kerese, 2026-12-26).
+function advGratula(){ if(!advKesz()||sheet.classList.contains('show')) return false; var a=advAll(); if(a.gr) return false; a.gr=1; persist(); var s=AS(), A=advA();
+  openSheet('<div class="bsheet on"><small class="bnew">'+esc(s.grCimke)+'</small><div class="bimg">'+(img('dove-advent','advolivia')||mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(s.grCim)+'</h3><p>'+esc(s.grSzoveg)+'</p>'+
+    (S.avatar==='advent-'+A.ev?'':'<button type="button" class="primary" style="margin-top:14px" data-advprofil>'+esc(s.grGomb)+'</button>')+'<button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(s.grKesobb)+'</button></div>','kozepsheet');
+  hang('kesz'); haptic('success'); return true; }
 // Ertekeles-keres (Zsolt kerese, 2026-12-01): csak az appban, legalabb 5 tanult nap utan, egy lecke vegen.
 // A gyerek csak szol egy szulonek; a csillagos ablak (az Apple / Google sajatja, App.js) csak a szuloi kapu utan jon.
 // Legfeljebb 3-szor, 30 naponta; ha a szulo egyszer mar ertekelt, tobbet nem kerdezi. Tesztcim: play.html?ertekel=1
@@ -2983,7 +2988,7 @@ function AS(){ var hu=S.lang==='hu', A=advA(), ev=A?A.ev:'';
     kartya:'KÜLÖNLEGES KÁRTYA',kartyaCim:'Advent '+ev,db:function(n){return n+' / 24 darab';},
     tipp:'Ha mind a 24 darab megvan, koppints a képre, és nagyban, elforgatva is megnézheted.',kesz:'Kész a kép! Koppints rá, és nagyban, elforgatva is megnézheted.',
     hiany:function(n){return 'Még '+n+' darab hiányzik. Ha mind megvan, nagyban is megnézheted.';},forgat:'Elforgatás',allo:'Álló nézet',bezar:'Bezárás',
-    idoszak:'December 1-jétől január 6-áig. A kihagyott napok addig visszamenőleg is kinyithatók.',ntCim:'Ma is vár az adventi ajándékod!',ntSzoveg:'Nyisd ki a mai dobozt, és szerezd meg a betlehemi kép következő darabját!',ntPotCim:'Még pótolhatod!',ntPot:function(n){return 'Még '+n+' adventi ajándék vár rád. Január 6-ig kinyithatod őket.';},zarva:'még zárva',avZar:'Csak Advent '+ev+'-ban lehetett megszerezni: mind a 24 ajándékot ki kellett nyitni.'}
+    idoszak:'December 1-jétől január 6-áig. A kihagyott napok addig visszamenőleg is kinyithatók.',ntCim:'Ma is vár az adventi ajándékod!',ntSzoveg:'Nyisd ki a mai dobozt, és szerezd meg a betlehemi kép következő darabját!',ntPotCim:'Még pótolhatod!',ntPot:function(n){return 'Még '+n+' adventi ajándék vár rád. Január 6-ig kinyithatod őket.';},zarva:'még zárva',grCimke:'KÜLÖNLEGES PROFILKÉP',grCim:'Gratulálunk, megcsináltad!',grSzoveg:'Mind a 24 adventi ajándékot kinyitottad, és kész a betlehemi kép. Jutalmul megkaptad Olívia különleges adventi profilképét!',grGomb:'Beállítom profilképnek',grKesobb:'Most nem',grKesz:'Kész! Mostantól ez a profilképed.',avZar:'Csak Advent '+ev+'-ban lehetett megszerezni: mind a 24 ajándékot ki kellett nyitni.'}
   :{tab:'Advent',udvCim:'Advent has begun!',udv:'Every day in December a gift box is waiting for you. Open it, read the short story of the day, answer three questions and build the nativity picture piece by piece!',udvGomb:'Open today’s box',udvKesobb:'Maybe later',cim:'ADVENT '+ev+' · THE NATIVITY PICTURE',mai:"TODAY'S GIFT",vissza:'CATCH UP',kinyitva:'OPENED',dec:function(n){return 'December '+n;},
     kopp:['Tap it three times!','Two more!','One more!','It opened!'],darab:function(n){return 'Piece '+n;},kirakos:function(n){return 'Puzzle: '+n+' / 24';},
     talentum:'talents',szorzo:"multiplier on today's lessons",tort:"Today's story · 3 questions",plusz:'+ bonus gift',tortKesz:function(x){return "Today's story done · "+x+' earned';},
@@ -2993,7 +2998,7 @@ function AS(){ var hu=S.lang==='hu', A=advA(), ev=A?A.ev:'';
     kartya:'SPECIAL CARD',kartyaCim:'Advent '+ev,db:function(n){return n+' / 24 pieces';},
     tipp:'When you have all 24 pieces, tap the picture to see it large and turned sideways.',kesz:'The picture is complete! Tap it to see it large and turned sideways.',
     hiany:function(n){return n+' pieces still missing. When you have them all, you can see it large.';},forgat:'Turn',allo:'Upright',bezar:'Close',
-    idoszak:'From December 1 to January 6. Missed days can be opened later until then.',ntCim:'Your Advent gift is waiting!',ntSzoveg:"Open today's box and get the next piece of the nativity picture!",ntPotCim:'You can still catch up!',ntPot:function(n){return n+' Advent gifts are still waiting for you. You can open them until January 6.';},zarva:'still locked',avZar:'Only available in Advent '+ev+': all 24 gifts had to be opened.'}; }
+    idoszak:'From December 1 to January 6. Missed days can be opened later until then.',ntCim:'Your Advent gift is waiting!',ntSzoveg:"Open today's box and get the next piece of the nativity picture!",ntPotCim:'You can still catch up!',ntPot:function(n){return n+' Advent gifts are still waiting for you. You can open them until January 6.';},zarva:'still locked',grCimke:'SPECIAL PROFILE PICTURE',grCim:'Congratulations, you did it!',grSzoveg:'You opened all 24 Advent gifts, and the nativity picture is complete. As a reward, you get Olivia’s special Advent profile picture!',grGomb:'Use it as my profile picture',grKesobb:'Not now',grKesz:'Done! This is your profile picture now.',avZar:'Only available in Advent '+ev+': all 24 gifts had to be opened.'}; }
 function advKepHtml(friss){ var A=advA(), ny=advAll().ny, h='<div class="advkep" style="--advkep:url(img/'+A.kep+'.png)">';
   for(var c=0;c<24;c++){ var nap=ADV_SOR.indexOf(c)+1; h+='<i class="'+(ny[nap]?'meg':'')+(nap===friss?' friss':'')+'" style="background-position:'+(c%6*20)+'% '+(Math.floor(c/6)*100/3)+'%"></i>'; }
   return h+'</div>'; }
@@ -3494,7 +3499,7 @@ document.getElementById('app').addEventListener('click',function(e){
     if(advKop<3){ var ap=el.parentNode.querySelectorAll('.advpotty i'); for(var ai=0;ai<ap.length;ai++) ap[ai].classList.toggle('on',ai<advKop); var au=el.parentNode.querySelector('.advutas'); if(au) au.textContent=AS().kopp[advKop]; return; }
     var aki=el.querySelector('img'); if(aki) aki.src='img/advent-doboz-nyitott.png';
     aall.ny[an]=1; advJutalom(an); persist(); utemez(); hang('kesz'); haptic('kesz');
-    setTimeout(function(){ advKop=0; advFriss=an; var sv=view.scrollTop; render(); view.scrollTop=sv; advFriss=0; },650); return; }
+    setTimeout(function(){ advKop=0; advFriss=an; var sv=view.scrollTop; render(); view.scrollTop=sv; advFriss=0; if(advKesz()) setTimeout(advGratula,1300); },650); return; }
   if(el.hasAttribute('data-advtort')){ advTortenet(advValasztott); return; }
   if(el.hasAttribute('data-advkerd')){ advKerdes(); return; }
   if(d.advval!=null&&advAllas&&!advAllas.valaszolt){ advAllas.valaszolt=true; var aq=advA().napok[advAllas.n-1].q[advAllas.k], ajo=+d.advval===aq.c; if(ajo) advAllas.jo++;
@@ -3502,7 +3507,8 @@ document.getElementById('app').addEventListener('click',function(e){
     if(!ajo) el.classList.add('rossz'); haptic(ajo?'success':'error');
     var at=document.getElementById('advTov'); if(at) at.innerHTML='<button type="button" class="primary" data-advtovabb>'+esc(advAllas.k<2?AS().tovabb:AS().ajandekot)+'</button>'; return; }
   if(el.hasAttribute('data-advtovabb')){ advAllas.k++; if(advAllas.k<3) advKerdes(); else advVege(); return; }
-  if(el.hasAttribute('data-advvissza')){ closeSheet(); var sv2=view.scrollTop; render(); view.scrollTop=sv2; return; }
+  if(el.hasAttribute('data-advvissza')){ closeSheet(); var sv2=view.scrollTop; render(); view.scrollTop=sv2; advGratula(); return; }
+  if(el.hasAttribute('data-advprofil')){ S.avatar='advent-'+advA().ev; persist(); render(); openSheet('<div class="bsheet on"><div class="bimg">'+avatarHtml('big')+'</div><h3>'+esc(AS().grKesz)+'</h3><button type="button" class="primary" style="margin-top:14px" data-closesheet>'+esc(T().continueBtn||'OK')+'</button></div>','kozepsheet'); return; }
   if(el.hasAttribute('data-advnezo')){ if(advKesz()){ advNezo(); return; } var tp=document.getElementById('advTipp'); if(tp) tp.textContent=AS().hiany(24-(S.advent&&S.advent.ev===advA().ev?Object.keys(S.advent.ny).length:0)); return; }
   if(el.hasAttribute('data-advforgat')){ var nz=document.getElementById('advNezo'); if(nz){ var fk=nz.classList.toggle('fekvo'); el.querySelector('span').textContent=fk?AS().allo:AS().forgat; } return; }
   if(el.hasAttribute('data-advbe')){ var nz2=document.getElementById('advNezo'); if(nz2) nz2.remove(); return; }
@@ -3670,7 +3676,7 @@ else { var kjVolt=false; try{ kjVolt=sessionStorage.getItem('bt-kj')==='1'; sess
   if(!kjVolt&&PROFILOK.length>1) screen={name:'kijatszik'}; }
 // Ha ertesitesre koppintva indult az app, oda megyunk, ahova az ertesites szol.
 if(!(window.__btCel&&ertesitesCel(window.__btCel))){ render();
-if(screen.name==='home'&&!popBadges()&&!frissitesKer()&&!adventUdv()&&!(ERT_TESZT&&ertekelesKer())) maybeTour('home'); }
+if(screen.name==='home'&&!popBadges()&&!frissitesKer()&&!adventUdv()&&!advGratula()&&!(ERT_TESZT&&ertekelesKer())) maybeTour('home'); }
 setTimeout(utemez,1500);
 }
 </script>
