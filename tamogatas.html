@@ -65,5 +65,7 @@ a{color:var(--brand)}
 <p>Lásd az <a href="adatvedelem.html">adatvédelmi nyilatkozatot</a>.</p>
 </section>
 </main>
+<script>/* #hu / #en: csak az adott nyelv latszik; horgony nelkul mindketto, mint eddig */
+(function(){function v(){var h=location.hash.slice(1),k=(h==='hu'||h==='en')?h:'';['en','hu'].forEach(function(l){document.getElementById(l).hidden=!!k&&l!==k;var a=document.querySelector('.lang a[href="#'+l+'"]');a.className=(l===(k||'en'))?'on':'';});if(k){document.documentElement.lang=k;scrollTo(0,0);}}addEventListener('hashchange',v);v();})();</script>
 </body>
 </html>
