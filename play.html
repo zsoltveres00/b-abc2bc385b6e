@@ -1807,7 +1807,8 @@ function szuloEllenoriz(mod){ var v=function(id){ var e=document.getElementById(
   var k1=v('szulok1'), k2=v('szulok2');
   if(/^[0-9]{4}$/.test(k1)&&k1===k2){ var elso=!S.szuloKod; S.szuloKod=k1;
     // Az elso kod utan egyenesen a Szuloknek oldalra visszuk, hogy a szulo lassa, mit allithat (Zsolt, 2026-11-10).
-    if(elso){ szuloUdv=true; szuloUtana=function(){ screen={name:'home'}; tab='szulo'; render(); var v=document.getElementById('view'); if(v) v.scrollTop=0; }; }
+    // Ha a szulo a boltba indult (frissites, ertekeles), oda visszuk tovabb, nem a Szuloknek oldalra.
+    if(elso&&!szuloMiert){ szuloUdv=true; szuloUtana=function(){ screen={name:'home'}; tab='szulo'; render(); var v=document.getElementById('view'); if(v) v.scrollTop=0; }; }
     szuloNyitva(); } else szuloLap('uj',true); }
 var szuloUdv=false;
 function slotUnlocked(mi,pi,slot){ var m=C.modules[mi]; if(mindNyitva()) return true; return partUnlocked(mi,pi)&&(slot===0||slotDone(m,m.parts[pi],slot-1)); }
@@ -2989,13 +2990,21 @@ function ertekelesKer(){ if(!(vanBurok()||ERT_TESZT)||screen.name!=='home'||shee
 // Kero ablak: "Kesobb" gombbal tovabb lehet jatszani; indulasonkent egyszer jon elo. A Frissites gomb a szuloi kapu
 // utan nyitja az App Store-t (Kids kategoria: az appbol kifele vivo link csak felnottnek). Tesztcim: play.html?frissites=9.9.9
 var FRISS_TESZT=/[?&]frissites=([\d.]+)/.exec(location.search), frissVerzio=FRISS_TESZT?FRISS_TESZT[1]:(window.__btFrissites||null), frissMutatva=false;
+// Bucsu-ablak (Zsolt kerese, 2026-12-29): csak a legutolso TestFlight-valtozatban szol (app.json extra.bucsu), minden inditaskor.
+// A bolti valtozatban soha. Tesztcim: play.html?bucsu=1
+var BUCSU=/[?&]bucsu=1/.test(location.search)||!!(window.__btApp&&window.__btApp.bucsu); if(BUCSU&&!frissVerzio) frissVerzio='bucsu';
+var frissKesz=false; // a jatekos mar valaszolt (gomb vagy bezaras); egy kesobbi ujrarajzolas becsukhatja az ablakot, ez nem valasz
 function frissitesKer(){ if(!frissVerzio||frissMutatva||screen.name!=='home'||sheet.classList.contains('show')) return false;
   frissMutatva=true; var hu=S.lang==='hu';
-  openSheet('<div class="bsheet on"><div class="bimg">'+(mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(hu?'Új frissítés érkezett!':'A new update is here!')+'</h3><p>'+
-    esc(hu?'Elkészült a BibleTravel új változata. Kérj meg egy szülőt, hogy frissítse az appot, és máris játszhatsz az újdonságokkal!':'A new version of BibleTravel is ready. Ask a parent to update the app, and you can play with the new things right away!')+'</p>'+
-    '<button type="button" class="primary" style="margin-top:14px" data-frissit>'+esc(hu?'Frissítés':'Update')+'</button><button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(hu?'Később':'Later')+'</button></div>','kozepsheet');
+  openSheet('<div class="bsheet on"><div class="bimg">'+(mascotHtml('big',null,'cheer')||'')+'</div><h3>'+esc(BUCSU?(hu?'Véget ért a teszt!':'The test is over!'):(hu?'Új frissítés érkezett!':'A new update is here!'))+'</h3><p>'+
+    esc(BUCSU?(hu?'Köszönjük, hogy segítettél kipróbálni a BibleTravelt! Ez a tesztváltozat hamarosan nem indul el többé. Kérj meg egy szülőt, hogy telepítse a játékot az App Store-ból, ingyenes! Ezt az appot előtte ne töröljétek le, hogy megmaradjon, ameddig eljutottál.':'Thank you for helping us test BibleTravel! This test version will soon stop working. Ask a parent to install the game from the App Store, it is free! Please do not delete this app first, so you can keep your progress.'):hu?'Elkészült a BibleTravel új változata. Kérj meg egy szülőt, hogy frissítse az appot, és máris játszhatsz az újdonságokkal!':'A new version of BibleTravel is ready. Ask a parent to update the app, and you can play with the new things right away!')+'</p>'+
+    '<button type="button" class="primary" style="margin-top:14px" data-frissit>'+esc(BUCSU?(hu?'Megnyitom az App Store-t':'Open the App Store'):(hu?'Frissítés':'Update'))+'</button><button type="button" class="secondary" style="margin-top:8px" data-closesheet>'+esc(hu?'Később':'Later')+'</button></div>','kozepsheet');
   return true; }
-window.__frissitesVan=function(v){ frissVerzio=v; var n=0; (function proba(){ if(frissitesKer()||frissMutatva||++n>80) return; setTimeout(proba,1500); })(); };
+var frissFut=false;
+function frissFigyel(){ if(frissFut) return; frissFut=true; var n=0; (function proba(){ if(frissKesz||++n>80){ frissFut=false; return; }
+  if(frissMutatva&&!(sheet.classList.contains('show')&&sheet.querySelector('[data-frissit]'))) frissMutatva=false;
+  frissitesKer(); setTimeout(proba,1500); })(); }
+window.__frissitesVan=function(v){ frissVerzio=v; frissFigyel(); };
 function adventAktiv(){ var A=advA(); if(!A) return false; var m=advMa(); return m>=advNapja(A.kezd)&&m<=advNapja(A.veg); }
 // Hanyadik adventi napnal tartunk (1-24); december 24. utan mind a 24 nyithato.
 function advHanyadik(){ var A=advA(); return Math.max(1,Math.min(24,Math.round((advMa()-advNapja(A.kezd))/86400000)+1)); }
@@ -3563,7 +3572,7 @@ document.getElementById('app').addEventListener('click',function(e){
   if(el.hasAttribute('data-hint')){ useHint(); return; }
   if(el.hasAttribute('data-tournext')){ nextTourStep(); return; }
   if(el.hasAttribute('data-tourskip')){ endTour(); return; }
-  if(el.hasAttribute('data-closesheet')){ closeSheet(); return; }
+  if(el.hasAttribute('data-closesheet')){ if(sheet.querySelector('[data-frissit]')) frissKesz=true; closeSheet(); return; }
   if(el.hasAttribute('data-badgenext')){ closeSheet(); setTimeout(showNextBadge,260); return; }
   if(d.badge){ badgeSheet(d.badge); return; }
   if(d.again!=null){ var pa=d.again.split(','); closeSheet(); startSlot(+pa[0],+pa[1],+pa[2],true); return; }
@@ -3632,7 +3641,7 @@ document.getElementById('app').addEventListener('click',function(e){
     var txt=(S.reports||[]).map(function(x){ return '- ['+(T().reportKinds[x.k]||T().storyReportKinds[x.k]||x.k)+'] '+x.q+(x.m?'  — '+x.m:'')+'  ('+x.hely+', '+x.mikor+')'; }).join(String.fromCharCode(10));
     try{ navigator.clipboard.writeText(txt); el.textContent=T().reportsCopied; }catch(x){ prompt(T().reportsCopy,txt); } return; }
   if(el.hasAttribute('data-ertekel')){ closeSheet(); szuloKapu(function(){ S.ertekel=S.ertekel||{n:1,t:Date.now()}; S.ertekel.kesz=1; persist(); burokUzen({t:'ertekeles'}); },true,S.lang==='hu'?'Az app értékelését egy szülő vagy egy felnőtt végezze el.':'Rating the app is for a parent or another adult.'); return; }
-  if(el.hasAttribute('data-frissit')){ closeSheet(); szuloKapu(function(){ burokUzen({t:'frissites'}); },true,S.lang==='hu'?'Az app frissítését egy szülő vagy egy felnőtt végezze el.':'Updating the app is for a parent or another adult.'); return; }
+  if(el.hasAttribute('data-frissit')){ frissKesz=true; closeSheet(); szuloKapu(function(){ burokUzen({t:'frissites'}); },true,S.lang==='hu'?'Az app frissítését egy szülő vagy egy felnőtt végezze el.':'Updating the app is for a parent or another adult.'); return; }
   if(el.hasAttribute('data-advudv')){ closeSheet(); screen={name:'home'}; lesson=null; tab='advent'; render(); maybeTour('advent'); return; }
   if(el.hasAttribute('data-notifigen')){ closeSheet(); burokUzen({t:'ertesites-engedely'}); return; }
   if(el.hasAttribute('data-notifnem')){ S.notif=Object.assign({},NOTIF_ALAP,{on:false,nemDb:((S.notif&&S.notif.nemDb)||0)+1,nemAt:Date.now()}); persist(); closeSheet(); return; }
@@ -3668,7 +3677,7 @@ document.getElementById('app').addEventListener('click',function(e){
   if(el.hasAttribute('data-savename')){ var f=document.getElementById('nameField'); nevBeall(f?f.value:''); editingName=false; if(sheet.classList.contains('show')) closeSheet(); render(); return; }
   if(el.hasAttribute('data-reset')){ if(confirm(T().resetConfirm)){ try{ var ks=[]; for(var ki=0;ki<localStorage.length;ki++){ var kk=localStorage.key(ki); if(kk&&kk.indexOf('bq-')===0) ks.push(kk); } ks.forEach(function(k){ localStorage.removeItem(k); }); }catch(x){} location.reload(); } return; }
 });
-scrim.addEventListener('click',closeSheet);
+scrim.addEventListener('click',function(){ if(sheet.querySelector('[data-frissit]')) frissKesz=true; closeSheet(); });
 sheet.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.id==='nameField'){ nevBeall(e.target.value); if(sheet.classList.contains('show')) closeSheet(); render(); } });
 addEventListener('resize',layoutPath);
 addEventListener('resize',function(){ szepTordel(); });
@@ -3704,6 +3713,7 @@ else { var kjVolt=false; try{ kjVolt=sessionStorage.getItem('bt-kj')==='1'; sess
 if(!(window.__btCel&&ertesitesCel(window.__btCel))){ render();
 if(screen.name==='home'&&!popBadges()&&!frissitesKer()&&!adventUdv()&&!advGratula()&&!(ERT_TESZT&&ertekelesKer())) maybeTour('home'); }
 setTimeout(utemez,1500);
+if(frissVerzio) setTimeout(frissFigyel,1500);
 }
 </script>
 </body>
